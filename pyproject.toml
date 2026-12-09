@@ -16,7 +16,6 @@ dependencies = [
     "aioserial",
     "fastcs[epicsca]~=0.15.0",
     "pyyaml>=6.0.3",
-    "stdio-socket>=1.4.0",
 ] # Add project dependencies here, e.g. ["click", "numpy"]
 dynamic = ["version"]
 license.file = "LICENSE"
