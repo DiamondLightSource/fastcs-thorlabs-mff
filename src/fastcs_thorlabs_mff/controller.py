@@ -5,7 +5,6 @@ from fastcs import ONCE
 from fastcs.attributes import AttrR, AttrRW
 from fastcs.connections import SerialConnectionSettings
 from fastcs.controllers import Controller
-from fastcs.datatypes import Bool, Int, String
 from fastcs.logging import logger as _logger
 from fastcs.methods import command, scan
 
@@ -20,16 +19,16 @@ logger = _logger.bind(logger_name=__name__)
 
 class ThorlabsMFFController(Controller):
     position = AttrRW(
-        Bool(),
+        bool,
         io_ref=MFFPositionIORef(),
         description="False = position 1, True = position 2",
     )
-    moving = AttrR(Bool(), description="Moving between positions")
-    model = AttrR(String())
-    device_type = AttrR(Int())
-    serial_no = AttrR(Int())
-    firmware_version = AttrR(Int())
-    hardware_version = AttrR(Int())
+    moving = AttrR(bool, description="Moving between positions")
+    model = AttrR(str)
+    device_type = AttrR(int)
+    serial_no = AttrR(int)
+    firmware_version = AttrR(int)
+    hardware_version = AttrR(int)
 
     def __init__(self, serial_settings: SerialConnectionSettings):
         port, baud = serial_settings.port, serial_settings.baud
